@@ -50,7 +50,7 @@ if (typeof gsap !== 'undefined') {
   });
 }
 
-// Dados dos Heróis e Vilões
+// Dados dos Heróis e Vilões com Identidade Real
 const personagensData = {
   static: {
     nome: "SUPER CHOQUE",
@@ -134,7 +134,7 @@ function abrirPersonagem(id) {
   const bgImg = document.getElementById("modal-bg-img");
   const fxLayer = document.getElementById("modal-fx-layer");
   const title = document.getElementById("modal-title");
-  const identity = document.getElementById("modal-identity");
+  const identity = document.getElementById("modal-identity") || document.querySelector(".modal-identity");
   const glassCard = document.getElementById("modal-glass-card");
   const storyEl = document.getElementById("modal-story");
   const skillsList = document.getElementById("modal-skills-list");
