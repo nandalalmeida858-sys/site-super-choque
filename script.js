@@ -50,7 +50,7 @@ if (typeof gsap !== 'undefined') {
   });
 }
 
-// Dados dos Heróis e Vilões com Identidade Real
+// Dados dos Heróis e Vilões
 const personagensData = {
   static: {
     nome: "SUPER CHOQUE",
@@ -134,7 +134,7 @@ function abrirPersonagem(id) {
   const bgImg = document.getElementById("modal-bg-img");
   const fxLayer = document.getElementById("modal-fx-layer");
   const title = document.getElementById("modal-title");
-  const identity = document.getElementById("modal-identity") || document.querySelector(".modal-identity");
+  const headerGroup = document.querySelector(".modal-header-group");
   const glassCard = document.getElementById("modal-glass-card");
   const storyEl = document.getElementById("modal-story");
   const skillsList = document.getElementById("modal-skills-list");
@@ -145,9 +145,12 @@ function abrirPersonagem(id) {
   title.className = dados.esticar ? "modal-title stretch-name" : "modal-title";
   title.style.setProperty("--accent-color", dados.cor);
 
-  if (identity) {
-    identity.textContent = dados.identidade;
-    identity.style.color = dados.cor;
+  // Atualiza ou cria automaticamente a linha da identidade real
+  if (headerGroup) {
+    headerGroup.innerHTML = `
+      <h2 id="modal-title" class="${dados.esticar ? 'modal-title stretch-name' : 'modal-title'}" style="--accent-color: ${dados.cor};">${dados.nome}</h2>
+      ${dados.identidade}</div>
+    `;
   }
 
   glassCard.style.setProperty("--accent-color", dados.cor);
