@@ -1,0 +1,636 @@
+:root {
+  --bg-dark: #090714;
+  --purple-neon: #a855f7;
+  --blue-neon: #38bdf8;
+  --green-neon: #22c55e;
+  --yellow-volt: #facc15;
+  --text-main: #ffffff;
+  --text-muted: #d1d5db;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ================= HERO SECTION ILUMINADA E AMPLIADA ================= */
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  padding: 13vh 6% 0 6%;
+  overflow: hidden;
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% center;
+  filter: brightness(1.18) contrast(1.08) saturate(1.15);
+  z-index: 1;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(9, 7, 20, 0.88) 0%, rgba(9, 7, 20, 0.45) 38%, rgba(9, 7, 20, 0) 62%),
+    linear-gradient(180deg, rgba(9, 7, 20, 0) 75%, var(--bg-dark) 100%);
+  z-index: 2;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 680px;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #c4b5fd;
+  margin-bottom: 14px;
+}
+
+.hero-tag::before {
+  content: '';
+  width: 32px;
+  height: 2px;
+  background: var(--purple-neon);
+  box-shadow: 0 0 10px var(--purple-neon);
+}
+
+.hero-logo-img {
+  width: 100%;
+  max-width: 610px;
+  height: auto;
+  display: block;
+  margin-left: -14px;
+  margin-bottom: 24px;
+  filter: drop-shadow(0 0 22px rgba(168, 85, 247, 0.75));
+  animation: electricShockImg 4s infinite;
+}
+
+@keyframes electricShockImg {
+  0%, 92%, 96%, 100% {
+    filter: drop-shadow(0 0 22px rgba(168, 85, 247, 0.75));
+    transform: translate(0, 0);
+  }
+  93% {
+    filter: drop-shadow(-3px 0 25px #38bdf8) drop-shadow(3px 0 30px #a855f7);
+    transform: translate(-2px, 1px);
+  }
+  94% {
+    filter: drop-shadow(3px 0 22px #a855f7) drop-shadow(-3px 0 28px #38bdf8);
+    transform: translate(2px, -1px);
+  }
+}
+
+.hero-subtitle {
+  font-size: 1.22rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  margin-bottom: 38px;
+  font-weight: 400;
+}
+
+.btn-volt {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 40px;
+  background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+  color: #090714;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 10px;
+  box-shadow: 0 0 28px rgba(250, 204, 21, 0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-volt:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 0 42px rgba(250, 204, 21, 0.85);
+}
+
+/* ================= FUNDO CONTÍNUO SEM QUEBRA (DOBRAS 2 E 3) ================= */
+.continuous-sections {
+  position: relative;
+  background-color: var(--bg-dark);
+  overflow: hidden;
+}
+
+.continuous-bg {
+  position: fixed;
+  inset: 0;
+  background-image: url('assets/fundo-raios.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.14;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glow-orb {
+  position: absolute;
+  width: 550px;
+  height: 550px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.22) 0%, rgba(9, 7, 20, 0) 70%);
+  filter: blur(90px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.orb-1 { top: 8%; left: 10%; }
+.orb-2 { bottom: 12%; right: 10%; }
+
+.section-wrapper {
+  position: relative;
+  z-index: 2;
+  padding: 140px 8%;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 68px auto;
+}
+
+.section-title {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.section-desc {
+  color: var(--text-muted);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+/* ================= GALERIA DOS DEFENSORES DE DAKOTA (HERÓIS) ================= */
+.heroes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.hero-static:hover .villain-card {
+  border-color: #38bdf8;
+  box-shadow: 0 18px 40px rgba(56, 189, 248, 0.38);
+}
+
+.hero-gear:hover .villain-card {
+  border-color: #22c55e;
+  box-shadow: 0 18px 40px rgba(34, 197, 94, 0.38);
+}
+
+.hero-static .villain-power { color: #38bdf8; }
+.hero-gear .villain-power { color: #4ade80; }
+
+/* ================= GALERIA DE VILÕES (E BASE DOS CARDS) ================= */
+.villains-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.villain-item {
+  text-align: center;
+  cursor: pointer;
+}
+
+.villain-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #120e24;
+  transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.villain-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.villain-item:hover .villain-card {
+  transform: translateY(-12px);
+}
+
+.villain-item:hover .villain-card img {
+  transform: scale(1.07);
+}
+
+.villain-fire:hover .villain-card {
+  border-color: #f97316;
+  box-shadow: 0 18px 40px rgba(249, 115, 22, 0.35);
+}
+
+.villain-ebon:hover .villain-card {
+  border-color: #a855f7;
+  box-shadow: 0 18px 40px rgba(168, 85, 247, 0.38);
+}
+
+.villain-elastic:hover .villain-card {
+  border-color: #6366f1;
+  box-shadow: 0 18px 40px rgba(99, 102, 241, 0.38);
+}
+
+.villain-info {
+  margin-top: 20px;
+}
+
+.villain-name {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.villain-power {
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--purple-neon);
+}
+
+.villain-fire .villain-power { color: #fb923c; }
+.villain-elastic .villain-power { color: #818cf8; }
+
+/* ================= RODAPÉ ================= */
+footer {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 36px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+footer p {
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+.back-to-top {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  background: rgba(168, 85, 247, 0.12);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+}
+
+.back-to-top:hover {
+  background: var(--purple-neon);
+  transform: translateY(-4px);
+}
+
+/* ================= MODAL DOSSIE (HERÓIS E VILÕES) ================= */
+.villain-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  background: #090714;
+  overflow-y: auto;
+  opacity: 0;
+}
+
+.villain-modal.active {
+  display: flex;
+  opacity: 1 !important;
+  animation: modalFadeIn 0.35s ease forwards;
+}
+
+.villain-modal.active .modal-bg-img {
+  animation: bgGrow 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.villain-modal.active .modal-glass-card {
+  animation: glassSlideUp 0.65s ease forwards;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes bgGrow {
+  from { transform: scale(0.95); }
+  to { transform: scale(1.04); }
+}
+
+@keyframes glassSlideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-bg-wrapper {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.modal-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 82% center;
+  filter: brightness(1.12) contrast(1.05);
+}
+
+.modal-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(9, 7, 20, 0.85) 0%, rgba(9, 7, 20, 0.42) 45%, rgba(9, 7, 20, 0) 70%);
+  z-index: 3;
+}
+
+.modal-fx-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Efeito de energia elétrica pulsante (Super Choque) */
+.fx-electric::before {
+  content: '';
+  position: absolute;
+  inset: -10%;
+  background: radial-gradient(circle at 75% 45%, rgba(56, 189, 248, 0.28) 0%, rgba(168, 85, 247, 0.18) 40%, transparent 70%);
+  filter: blur(40px);
+  animation: electricPulse 3s infinite alternate ease-in-out;
+}
+
+@keyframes electricPulse {
+  0% { opacity: 0.35; transform: scale(0.98); }
+  50% { opacity: 0.85; transform: scale(1.04); }
+  100% { opacity: 0.45; transform: scale(1); }
+}
+
+/* Efeito tecnológico verde (Gear) */
+.fx-tech::before {
+  content: '';
+  position: absolute;
+  inset: -10%;
+  background: radial-gradient(circle at 75% 45%, rgba(34, 197, 94, 0.26) 0%, rgba(16, 185, 129, 0.12) 45%, transparent 70%);
+  filter: blur(42px);
+  animation: techScan 4s infinite alternate ease-in-out;
+}
+
+@keyframes techScan {
+  0% { transform: translateY(-4%); opacity: 0.4; }
+  100% { transform: translateY(4%); opacity: 0.85; }
+}
+
+/* Fumaça branca/luminosa subindo (Raio de Fogo) */
+.fx-fire::before, .fx-fire::after {
+  content: '';
+  position: absolute;
+  bottom: -15%;
+  left: 42%;
+  width: 58%;
+  height: 75%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.24) 0%, rgba(251, 146, 60, 0.14) 40%, transparent 70%);
+  filter: blur(45px);
+  animation: smokeRise 5s infinite ease-in-out;
+}
+.fx-fire::after {
+  left: 55%;
+  animation-delay: 2.2s;
+}
+
+@keyframes smokeRise {
+  0% { transform: translateY(15%) scale(0.9); opacity: 0.2; }
+  50% { transform: translateY(-15%) scale(1.15); opacity: 0.65; }
+  100% { transform: translateY(-40%) scale(1.3); opacity: 0; }
+}
+
+/* Névoa de sombra escura passando (Ebon) */
+.fx-shadow::before {
+  content: '';
+position: absolute;
+inset: -20%;
+background: radial-gradient(circle at 75% 50%, rgba(0, 0, 0, 0.85) 0%, rgba(88, 28, 135, 0.35) 40%, transparent 70%);
+filter: blur(50px);
+animation: shadowDrift 6s infinite alternate ease-in-out;
+}
+@keyframes shadowDrift {
+0% { transform: translateX(8%) scale(1); opacity: 0.45; }
+100% { transform: translateX(-10%) scale(1.12); opacity: 0.85; }
+}
+/* Animação de esticar do nome ELASTIC */
+.stretch-name {
+display: block;
+transform-origin: left center;
+animation: elasticStretch 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes elasticStretch {
+0% { transform: scaleX(0.65); opacity: 0; }
+45% { transform: scaleX(1.32); letter-spacing: 4px; opacity: 1; }
+70% { transform: scaleX(0.94); letter-spacing: 0px; }
+85% { transform: scaleX(1.05); }
+100% { transform: scaleX(1); letter-spacing: 1px; }
+}
+.modal-close {
+position: fixed;
+top: 28px;
+right: 34px;
+z-index: 10;
+width: 48px;
+height: 48px;
+border-radius: 50%;
+border: 1px solid rgba(255, 255, 255, 0.3);
+background: rgba(9, 7, 20, 0.65);
+backdrop-filter: blur(10px);
+color: #ffffff;
+font-size: 1.25rem;
+cursor: pointer;
+transition: all 0.3s ease;
+}
+.modal-close:hover {
+background: var(--purple-neon);
+transform: rotate(90deg);
+}
+.modal-container {
+position: relative;
+z-index: 5;
+width: 100%;
+max-width: 1360px;
+margin: 0 auto;
+padding: 40px 3%;
+}
+.modal-left-panel {
+width: 100%;
+max-width: 550px;
+}
+.modal-header-group {
+margin-bottom: 24px;
+}
+.modal-title {
+display: block;
+font-family: 'Poppins', sans-serif;
+font-weight: 900;
+font-size: clamp(2.8rem, 5vw, 4.1rem);
+line-height: 1.02;
+text-transform: uppercase;
+color: #ffffffdc;
+margin-bottom: 8px;
+text-shadow: 0 0 28px var(--accent-color, #a855f7), 0 0 55px var(--accent-color, #a855f7);
+}
+.modal-identity {
+display: block;
+font-family: 'Poppins', sans-serif;
+font-size: 0.95rem;
+font-weight: 700;
+letter-spacing: 2px;
+text-transform: uppercase;
+color: #e5e7eb;
+}
+.modal-glass-card {
+background: rgba(18, 15, 38, 0.52);
+border: 1px solid rgba(255, 255, 255, 0.22);
+border-radius: 22px;
+padding: 38px 36px;
+backdrop-filter: blur(20px);
+-webkit-backdrop-filter: blur(20px);
+box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.modal-story {
+font-family: 'Poppins', sans-serif;
+font-size: 1.20rem;
+font-weight: 500;
+line-height: 1.75;
+color: #ffffff;
+min-height: 135px;
+margin-bottom: 28px;
+}
+.modal-skills-box {
+background: rgba(9, 7, 20, 0.58);
+border: 1px solid rgba(255, 255, 255, 0.14);
+border-radius: 16px;
+padding: 24px 28px;
+}
+.modal-skills-box h4 {
+font-family: 'Poppins', sans-serif;
+font-size: 1.2rem;
+font-weight: 700;
+margin-bottom: 12px;
+color: #ffffff;
+}
+.modal-skills-box ul {
+list-style: none;
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+.modal-skills-box li {
+font-family: 'Poppins', sans-serif;
+font-size: 1rem;
+font-weight: 500;
+color: #e5e7eb;
+padding-left: 18px;
+position: relative;
+}
+.modal-skills-box li::before {
+content: '•';
+position: absolute;
+left: 0;
+color: var(--accent-color, #a855f7);
+font-weight: 900;
+}
+/* ================= RESPONSIVIDADE (CELULAR) ================= */
+@media (max-width: 900px) {
+.heroes-grid,
+.villains-grid {
+grid-template-columns: 1fr;
+max-width: 440px;
+margin: 0 auto;
+}
+.hero {
+align-items: flex-end;
+padding: 0 6% 48px 6%;
+}
+.hero-video {
+object-position: 68% center;
+}
+.hero-logo-img {
+max-width: 300px;
+}
+.hero-overlay {
+background: linear-gradient(180deg, rgba(9, 7, 20, 0) 25%, rgba(9, 7, 20, 0.88) 62%, var(--bg-dark) 100%);
+}
+footer {
+flex-direction: column;
+gap: 16px;
+text-align: center;
+}
+.modal-bg-img {
+object-position: 72% top;
+}
+.modal-gradient {
+background: linear-gradient(180deg, rgba(9, 7, 20, 0.15) 0%, rgba(9, 7, 20, 0.92) 48%, #090714 100%);
+}
+.modal-container {
+padding-top: 40vh;
+}
+}

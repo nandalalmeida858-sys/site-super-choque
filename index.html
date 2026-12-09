@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Static Shock — O Herói de Dakota</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body id="topo">
+
+  <!-- ================= HERO SECTION ================= -->
+  <header class="hero">
+    <video class="hero-video" autoplay loop muted playsinline>
+      <source src="assets/hero-video.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <span class="hero-tag reveal-hero">O Herói de Dakota</span>
+      <img src="assets/logo-titulo.png" alt="Static Shock" class="hero-logo-img reveal-hero" />
+      <p class="hero-subtitle reveal-hero">
+        Após o acidente químico do Big Bang, Virgil Hawkins ganhou o poder do eletromagnetismo. Agora, ele corta os céus de Dakota para proteger a cidade contra os meta-humanos.
+      </p>
+      <a href="#herois" class="btn-volt reveal-hero">Conhecer os Heróis ⚡</a>
+    </div>
+  </header>
+
+  <!-- ================= FUNDO CONTÍNUO ================= -->
+  <main class="continuous-sections">
+    <div class="continuous-bg"></div>
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+
+    <!-- ================= SEÇÃO 2: OS DEFENSORES DE DAKOTA ================= -->
+    <section id="herois" class="section-wrapper">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <h2 class="section-title">Os Defensores de Dakota</h2>
+          <p class="section-desc">
+            Quando o perigo ameaça a cidade, Virgil Hawkins e seu melhor amigo Richie Foley unem eletromagnetismo e tecnologia avançada para manter a cidade segura.
+          </p>
+        </div>
+
+        <div class="heroes-grid">
+          <!-- Card Super Choque -->
+          <div class="villain-item hero-static reveal-hero-card" onclick="abrirPersonagem('static')">
+            <div class="villain-card">
+              <img src="assets/super-choque.jpg" alt="Super Choque">
+            </div>
+            <div class="villain-info">
+              <h3 class="villain-name">Super Choque</h3>
+              <p class="villain-power">Eletromagnetismo • Plasma</p>
+            </div>
+          </div>
+
+          <!-- Card Gear -->
+          <div class="villain-item hero-gear reveal-hero-card" onclick="abrirPersonagem('gear')">
+            <div class="villain-card">
+              <img src="assets/gear.jpg" alt="Gear">
+            </div>
+            <div class="villain-info">
+              <h3 class="villain-name">Gear</h3>
+              <p class="villain-power">Tecnopatia • Engenharia</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SEÇÃO 3: AS AMEAÇAS DE DAKOTA ================= -->
+    <section id="viloes" class="section-wrapper">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <h2 class="section-title">As Ameaças de Dakota</h2>
+          <p class="section-desc">
+            O acidente do Big Bang não criou apenas heróis. Conheça os meta-humanos mais perigosos que usam seus poderes para dominar as ruas de Dakota.
+          </p>
+        </div>
+
+        <div class="villains-grid">
+          <!-- Card Raio de Fogo -->
+          <div class="villain-item villain-fire reveal-villain" onclick="abrirPersonagem('fire')">
+            <div class="villain-card">
+              <img src="assets/raio-de-fogo.jpg" alt="Raio de Fogo">
+            </div>
+            <div class="villain-info">
+              <h3 class="villain-name">Raio de Fogo</h3>
+              <p class="villain-power">Pirocinese • Plasma</p>
+            </div>
+          </div>
+
+          <!-- Card Ebon -->
+          <div class="villain-item villain-ebon reveal-villain" onclick="abrirPersonagem('ebon')">
+            <div class="villain-card">
+              <img src="assets/ebon.jpg" alt="Ebon">
+            </div>
+            <div class="villain-info">
+              <h3 class="villain-name">Ebon</h3>
+              <p class="villain-power">Umbracinese • Sombras</p>
+            </div>
+          </div>
+
+          <!-- Card Elastic -->
+          <div class="villain-item villain-elastic reveal-villain" onclick="abrirPersonagem('elastic')">
+            <div class="villain-card">
+              <img src="assets/elastic.jpg" alt="Elastic">
+            </div>
+            <div class="villain-info">
+              <h3 class="villain-name">Elastic</h3>
+              <p class="villain-power">Elasticidade • Metamorfose</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RODAPÉ ================= -->
+    <footer>
+      <p>Projeto conceitual de Web Design • Desenvolvido por Fernanda Lima</p>
+      <a href="#topo" class="back-to-top" title="Voltar ao topo">↑</a>
+    </footer>
+  </main>
+
+  <!-- ================= MODAL DOSSIE (HERÓIS E VILÕES) ================= -->
+  <div id="villain-modal" class="villain-modal" onclick="fecharFora(event)">
+    <div class="modal-bg-wrapper">
+      <img id="modal-bg-img" class="modal-bg-img" src="" alt="">
+      <div id="modal-fx-layer" class="modal-fx-layer"></div>
+      <div class="modal-gradient"></div>
+    </div>
+
+    <button class="modal-close" onclick="fecharPersonagem()" title="Fechar">✕</button>
+
+    <div class="modal-container">
+      <div class="modal-left-panel">
+        <div class="modal-header-group">
+          <h2 id="modal-title" class="modal-title">NOME</h2>
+          IDENTIDADE REAL</span>
+        </div>
+
+        <div id="modal-glass-card" class="modal-glass-card">
+          <p id="modal-story" class="modal-story"></p>
+
+          <div class="modal-skills-box">
+            <h4>Habilidades</h4>
+            <ul id="modal-skills-list"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cloudflare.com"></script>
+  <script src="https://cloudflare.com"></script>
+  <script src="script.js"></script>
+</body>
+</html>
